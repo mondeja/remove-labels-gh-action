@@ -31,7 +31,7 @@ jobs:
     if: github.event.pull_request.merged
     runs-on: ubuntu-latest
     steps:
-      - uses: mondeja/remove-labels-gh-action@v2
+      - uses: mondeja/remove-labels-gh-action@v3
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           labels: |
@@ -49,7 +49,7 @@ jobs:
     if: github.event_name == 'pull_request' && (! github.event.pull_request.merged)
     runs-on: ubuntu-latest
     steps:
-      - uses: mondeja/remove-labels-gh-action@v2
+      - uses: mondeja/remove-labels-gh-action@v3
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           labels: in discussion
@@ -59,7 +59,7 @@ jobs:
     if: github.event.issue.state == 'closed'
     runs-on: ubuntu-latest
     steps:
-      - uses: mondeja/remove-labels-gh-action@v2
+      - uses: mondeja/remove-labels-gh-action@v3
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           labels: |

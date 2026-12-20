@@ -1,15 +1,17 @@
 {
   "name": "remove-labels-gh-action",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Remove labels from pull requests and issues.",
   "main": "index.js",
+  "type": "module",
   "scripts": {
-    "build": "ncc build index.js --license licenses.txt",
-    "coveralls": "cat ./tests/coverage/lcov.info | coveralls",
-    "lint": "node_modules/.bin/eslint index.js tests",
-    "lintfix": "npm run lint -- --fix",
-    "pre:publish": "node_modules/.bin/run-s lint build",
-    "test": "node_modules/.bin/jest",
+    "build": "ncc build main.js --license licenses.txt",
+    "fmt": "prettier --write .",
+    "fmt:check": "prettier --check .",
+    "lint": "eslint index.js main.js tests",
+    "lint:fix": "npm run lint -- --fix",
+    "pre:publish": "npm run lint && npm run build",
+    "test": "vitest run",
     "prepare": "is-ci || husky"
   },
   "keywords": [
@@ -20,19 +22,16 @@
   "author": "Álvaro Mondéjar <mondejar1994@gmail.com>",
   "license": "BSD-3-Clause",
   "dependencies": {
-    "@actions/core": "1.10.1",
-    "@actions/github": "6.0.0"
+    "@actions/core": "3.0.0",
+    "@actions/github": "9.1.0"
   },
   "devDependencies": {
-    "@vercel/ncc": "0.38.1",
-    "coveralls": "3.1.1",
-    "eslint": "8.57.0",
-    "husky": "9.0.11",
-    "is-ci": "3.0.1",
-    "jest": "29.7.0"
-  },
-  "jest": {
-    "collectCoverage": true,
-    "coverageDirectory": "<rootDir>/tests/coverage"
+    "@eslint/js": "10.0.1",
+    "@vercel/ncc": "0.38.4",
+    "eslint": "10.2.1",
+    "husky": "9.1.7",
+    "is-ci": "4.1.0",
+    "prettier": "3.8.3",
+    "vitest": "4.1.4"
   }
 }
