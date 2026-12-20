@@ -39,7 +39,7 @@ async function run() {
 
   for (const labelName of filteredLabelsToRemove) {
     core.info(
-      `Found label "${labelName}" in ${issueOrPullReadable} #${issueOrPullNumber}.`
+      `Found label "${labelName}" in ${issueOrPullReadable} #${issueOrPullNumber}.`,
     );
 
     try {
@@ -51,25 +51,21 @@ async function run() {
 
       if (status === 200) {
         core.info(
-          `Label "${labelName}" successfully removed from ${issueOrPullReadable} #${issueOrPullNumber}.`
+          `Label "${labelName}" successfully removed from ${issueOrPullReadable} #${issueOrPullNumber}.`,
         );
       } else {
         core.warning(
-          `Unexpected status "${status}" when removing label "${labelName}".`
+          `Unexpected status "${status}" when removing label "${labelName}".`,
         );
       }
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
 
       core.setFailed(
-        `Error removing label "${labelName}" from ${issueOrPullReadable} #${issueOrPullNumber}: ${message}`
+        `Error removing label "${labelName}" from ${issueOrPullReadable} #${issueOrPullNumber}: ${message}`,
       );
     }
   }
-}
-
-if (import.meta.main) {
-  run();
 }
 
 export { getLabelsToRemove, run };

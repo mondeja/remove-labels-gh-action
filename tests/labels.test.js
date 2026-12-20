@@ -1,6 +1,6 @@
 import * as core from "@actions/core";
-import { getLabelsToRemove } from "./../index";
-import { describe, test, expect, vi } from "vitest";
+import { getLabelsToRemove } from "../index.js";
+import { afterEach, describe, test, expect, vi } from "vitest";
 
 const labelsInputsCases = [
   ["duplicate", ["duplicate"]],
@@ -21,12 +21,14 @@ const labelsInputsCases = [
 
 vi.mock("@actions/core", { spy: true });
 
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
 describe("Get labels to remove", () => {
   test.each(labelsInputsCases)("%s ⇢ %p", (input, output) => {
     vi.spyOn(core, "getInput").mockReturnValue(input);
 
     expect(getLabelsToRemove()).toEqual(output);
-
-    vi.restoreAllMocks();
   });
 });

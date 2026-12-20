@@ -1,13 +1,14 @@
 {
   "name": "remove-labels-gh-action",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Remove labels from pull requests and issues.",
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "build": "ncc build index.js --license licenses.txt",
+    "build": "ncc build main.js --license licenses.txt",
     "fmt": "prettier --write .",
-    "lint": "eslint index.js tests",
+    "fmt:check": "prettier --check .",
+    "lint": "eslint index.js main.js tests",
     "lint:fix": "npm run lint -- --fix",
     "pre:publish": "npm run lint && npm run build",
     "test": "vitest run",

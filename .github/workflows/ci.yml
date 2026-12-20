@@ -25,5 +25,17 @@ jobs:
           node-version: ${{ matrix.node-version }}
       - name: Install
         run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Check format
+        run: npm run fmt:check
       - name: Test
         run: npm test
+      - name: Check that dist is built from the sources
+        run: |
+          npm run build
+          if [ -n "$(git status --porcelain dist)" ]; then
+            git status dist
+            echo "::error::dist is not built from the sources, run 'npm run build'"
+            exit 1
+          fi

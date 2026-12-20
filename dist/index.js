@@ -28987,35 +28987,12 @@ __webpack_unused_export__ = defaultContentType
 /******/ }
 /******/ 
 /************************************************************************/
-/******/ /* webpack/runtime/define property getters */
-/******/ (() => {
-/******/ 	// define getter functions for harmony exports
-/******/ 	__nccwpck_require__.d = (exports, definition) => {
-/******/ 		for(var key in definition) {
-/******/ 			if(__nccwpck_require__.o(definition, key) && !__nccwpck_require__.o(exports, key)) {
-/******/ 				Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
-/******/ 			}
-/******/ 		}
-/******/ 	};
-/******/ })();
-/******/ 
-/******/ /* webpack/runtime/hasOwnProperty shorthand */
-/******/ (() => {
-/******/ 	__nccwpck_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
-/******/ })();
-/******/ 
 /******/ /* webpack/runtime/compat */
 /******/ 
 /******/ if (typeof __nccwpck_require__ !== 'undefined') __nccwpck_require__.ab = new URL('.', import.meta.url).pathname.slice(import.meta.url.match(/^file:\/\/\/\w:/) ? 1 : 0, -1) + "/";
 /******/ 
 /************************************************************************/
 var __webpack_exports__ = {};
-
-// EXPORTS
-__nccwpck_require__.d(__webpack_exports__, {
-  f: () => (/* binding */ getLabelsToRemove),
-  e: () => (/* binding */ run)
-});
 
 ;// CONCATENATED MODULE: external "os"
 const external_os_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("os");
@@ -36320,7 +36297,7 @@ async function run() {
 
   for (const labelName of filteredLabelsToRemove) {
     info(
-      `Found label "${labelName}" in ${issueOrPullReadable} #${issueOrPullNumber}.`
+      `Found label "${labelName}" in ${issueOrPullReadable} #${issueOrPullNumber}.`,
     );
 
     try {
@@ -36332,29 +36309,30 @@ async function run() {
 
       if (status === 200) {
         info(
-          `Label "${labelName}" successfully removed from ${issueOrPullReadable} #${issueOrPullNumber}.`
+          `Label "${labelName}" successfully removed from ${issueOrPullReadable} #${issueOrPullNumber}.`,
         );
       } else {
         warning(
-          `Unexpected status "${status}" when removing label "${labelName}".`
+          `Unexpected status "${status}" when removing label "${labelName}".`,
         );
       }
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
 
       setFailed(
-        `Error removing label "${labelName}" from ${issueOrPullReadable} #${issueOrPullNumber}: ${message}`
+        `Error removing label "${labelName}" from ${issueOrPullReadable} #${issueOrPullNumber}: ${message}`,
       );
     }
   }
 }
 
-if (import.meta.main) {
-  run();
-}
+
+
+;// CONCATENATED MODULE: ./main.js
 
 
 
-var __webpack_exports__getLabelsToRemove = __webpack_exports__.f;
-var __webpack_exports__run = __webpack_exports__.e;
-export { __webpack_exports__getLabelsToRemove as getLabelsToRemove, __webpack_exports__run as run };
+run().catch((error) => {
+  setFailed(error instanceof Error ? error.message : String(error));
+});
+
