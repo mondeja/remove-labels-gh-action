@@ -1,11 +1,14 @@
 # Remove labels GitHub action
 
 Remove labels from pull requests and issues.
-If the issue or pull request does not contains the label/s, it does nothing.
+If the issue or pull request does not contain the label/s, it does nothing.
+
+The v3 runs on Node 24. On runners without support for Node 24 actions, use
+the v2.
 
 ## Inputs
 
-- **token**: Github token.
+- **token**: GitHub token.
 - **labels**: Labels to remove.
 
 ## Usage

@@ -1,11 +1,11 @@
 name: "Remove labels"
-description: "Remove pull requests labels"
+description: "Remove labels from pull requests and issues"
 branding:
   icon: "edit"
   color: "yellow"
 inputs:
   token:
-    description: "Github token"
+    description: "GitHub token"
     required: true
   labels:
     description: "Labels to remove"
