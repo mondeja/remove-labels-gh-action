@@ -9,7 +9,29 @@ the v2.
 ## Inputs
 
 - **token**: GitHub token.
-- **labels**: Labels to remove.
+- **labels**: Labels to remove, one per line. Names match exactly by default.
+- **glob**: Set to `true` to treat each line as a case-sensitive glob pattern.
+  Defaults to `false`.
+
+### Removing labels by pattern
+
+This step removes all labels starting with `prio:` and the literal label `help?`.
+
+```yaml
+- uses: mondeja/remove-labels-gh-action@v3
+  with:
+    token: ${{ secrets.GITHUB_TOKEN }}
+    glob: true
+    labels: |
+      prio:*
+      help\?
+```
+
+Patterns use [wildcard-match](https://github.com/axtgr/wildcard-match) with
+separators disabled. They match the whole label, including spaces and slashes.
+`*` matches any number of characters and `?` matches one. Use `\*`, `\?` and
+`\\` for a literal asterisk, question mark and backslash. A label matching
+multiple patterns is removed only once.
 
 ## Usage
 
