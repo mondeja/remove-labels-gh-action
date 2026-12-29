@@ -1,5 +1,6 @@
 import * as core from "@actions/core";
 import * as github from "@actions/github";
+import wildcardMatch from "wildcard-match";
 
 const multilineStringToArray = (value) => {
   return value
@@ -19,6 +20,9 @@ async function run() {
   const client = github.getOctokit(token);
 
   const labelsToRemove = getLabelsToRemove();
+  const matchesLabel = core.getBooleanInput("glob")
+    ? wildcardMatch(labelsToRemove, { separator: false })
+    : (name) => labelsToRemove.includes(name);
 
   const isIssue = Object.hasOwn(payload, "issue");
   const [target, issueOrPullReadable] = isIssue
@@ -27,14 +31,18 @@ async function run() {
 
   const issueOrPullNumber = target.number;
 
-  const { data: labelsData } = await client.rest.issues.listLabelsOnIssue({
-    ...github.context.repo,
-    issue_number: issueOrPullNumber,
-  });
+  const labelsData = await client.paginate(
+    client.rest.issues.listLabelsOnIssue,
+    {
+      ...github.context.repo,
+      issue_number: issueOrPullNumber,
+      per_page: 100,
+    },
+  );
 
   const filteredLabelsToRemove = labelsData
     .map((l) => l.name)
-    .filter((labelName) => labelsToRemove.includes(labelName))
+    .filter(matchesLabel)
     .sort();
 
   for (const labelName of filteredLabelsToRemove) {

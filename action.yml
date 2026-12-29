@@ -10,6 +10,10 @@ inputs:
   labels:
     description: "Labels to remove"
     required: true
+  glob:
+    description: "Treat each label as a glob pattern"
+    required: false
+    default: "false"
 runs:
   using: "node24"
   main: "dist/index.js"
